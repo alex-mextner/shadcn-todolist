@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronRight, ChevronDown, Trash2, Edit2, Check, Plus } from 'lucide-react';
-import { TodoItem as TodoItemType } from '../types';
+import { TodoItem as TodoItemType, TodoItemWithChildren } from '../types';
 import { todoStorage } from '../db/storage';
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
@@ -295,7 +295,8 @@ export function TodoItem({ todo, level = 0, onUpdate, onFocus, isFocused, allTod
 
 export const sampleRender = () => {
   // Mock Data
-  const allTodos: (TodoItemType & { children: TodoItemType[] })[] = [
+  const stamp = '2026-01-06T09:00:00.000Z';
+  const allTodos: TodoItemWithChildren[] = [
     {
       id: '1',
       title: 'Prepare project proposal',
@@ -303,6 +304,8 @@ export const sampleRender = () => {
       completed: false,
       parentId: null,
       order: 0,
+      createdAt: stamp,
+      updatedAt: stamp,
       children: [
         {
           id: '2',
@@ -311,6 +314,8 @@ export const sampleRender = () => {
           completed: true,
           parentId: '1',
           order: 0,
+          createdAt: stamp,
+          updatedAt: stamp,
           children: []
         },
         {
@@ -320,6 +325,8 @@ export const sampleRender = () => {
           completed: false,
           parentId: '1',
           order: 1,
+          createdAt: stamp,
+          updatedAt: stamp,
           children: []
         }
       ]
@@ -331,6 +338,8 @@ export const sampleRender = () => {
       completed: false,
       parentId: null,
       order: 1,
+      createdAt: stamp,
+      updatedAt: stamp,
       children: []
     }
   ];
