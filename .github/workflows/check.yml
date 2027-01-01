@@ -23,4 +23,12 @@ jobs:
         with:
           node-version: '22'
       - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Check that dev and preview servers stay on loopback
+        run: |
+          bun -e "const { resolveConfig } = await import('vite');
+          for (const command of ['serve', 'preview']) {
+            const config = await resolveConfig({}, command);
+            const host = config[command === 'serve' ? 'server' : 'preview'].host;
+            if (!['localhost', '127.0.0.1', '::1'].includes(host)) throw new Error(command + ' host is ' + host);
+          }"
       - run: bun run build
