@@ -11,7 +11,7 @@ export default defineConfig({
     },
   },
   base: process.env.BASE_PATH || '/',
-  server: { host: true,
+  server: {
     allowedHosts: true,
   },
 });

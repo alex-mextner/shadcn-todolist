@@ -28,17 +28,17 @@
 ## Установка и запуск
 
 ```bash
-# Установка зависимостей
-npm install
+# Установка зависимостей из bun.lock
+bun install --frozen-lockfile
 
 # Запуск dev-сервера
-npm run dev
+bun run dev
 
 # Сборка для продакшена
-npm run build
+bun run build
 
 # Предпросмотр сборки
-npm run preview
+bun run preview
 ```
 
 ## Технологии
